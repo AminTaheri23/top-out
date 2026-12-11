@@ -1,0 +1,539 @@
+{
+  "id": "top-out",
+  "title": "Top Out",
+  "tagline": "Agency is the belief you can act, then acting. Grow it one edge move at a time before the light goes.",
+  "subtitle": "A bouldering game about belief, agency and the light running out.",
+  "knowledgeGoal": "Build self-efficacy the way it actually grows: choose moves at the edge of your belief, make failure cheap, rest when arousal is high, and answer a slump with a small act of control instead of waiting.",
+  "domain": "Self-efficacy and agency (Bandura's social cognitive theory, learned helplessness)",
+  "genre": {
+    "en": "Bouldering puzzle",
+    "zh-CN": "抱石解谜"
+  },
+  "minutes": 8,
+  "entry": "game/index.html",
+  "engine": "plain",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "version": "0.1.0",
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "i18n": {
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "default": "en",
+    "dir": "game/i18n"
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 400,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "style": {
+    "pack": "textured-wash"
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "cases": [
+        {
+          "id": "first-reach",
+          "seed": 1,
+          "prefix": [],
+          "action": "reach-h02",
+          "actor": "climber"
+        },
+        {
+          "id": "pad-move",
+          "seed": 1,
+          "prefix": [
+            "reach-h00"
+          ],
+          "action": "pad-0",
+          "actor": "climber"
+        },
+        {
+          "id": "second-reach",
+          "seed": 1,
+          "prefix": [
+            "reach-h02"
+          ],
+          "action": "reach-h11",
+          "actor": "climber"
+        }
+      ]
+    }
+  },
+  "look": {
+    "dimension": "2.5d",
+    "style": "atmospheric-silhouette",
+    "stylisation": "Warm watercolour washes over a granite boulder in a pine clearing; the sky cools from gold to violet as the light runs out.",
+    "palette": [
+      "#f2cdb0",
+      "#fff1d4",
+      "#443b42",
+      "#9d483d",
+      "#ffffff",
+      "#932f3e",
+      "#526a51",
+      "#b17c7b",
+      "#543e48",
+      "#cb9866"
+    ],
+    "camera": "Side-on view of the whole boulder face, with Mo's small rock at left and Vera on a log at right.",
+    "conceit": "The light is the clock: the sun sinks behind the ridge one move at a time."
+  },
+  "onboarding": {
+    "firstAction": "reach-h02"
+  },
+  "firstlook": {
+    "zh-CN": {
+      "about": [
+        "一款在天黑前攀上巨石的抱石游戏，你的攀岩者只会去抓自己相信够得着的岩点。",
+        "登顶"
+      ],
+      "goal": [
+        "天黑前登上巨石顶端。"
+      ],
+      "firstAction": [
+        "点提示指着的那个发光岩点。",
+        "发光岩点"
+      ],
+      "confirmed": [
+        "攀岩者抓稳了，信心上涨。"
+      ],
+      "nextAction": [
+        "继续挑在信心边缘的岩点往上爬。",
+        "登顶"
+      ]
+    },
+    "en": {
+      "about": [
+        "A bouldering game where your climber only reaches for holds they believe they can reach, racing the sunset to the top.",
+        "Top Out"
+      ],
+      "goal": [
+        "Top out the boulder before dark."
+      ],
+      "firstAction": [
+        "Tap the glowing hold the hint points at.",
+        "glowing hold"
+      ],
+      "confirmed": [
+        "The climber stuck the move and belief went up."
+      ],
+      "nextAction": [
+        "Keep picking holds at the edge of your belief and climb toward the top.",
+        "Top out"
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "reach-h00",
+        "seed": 1,
+        "prefix": [],
+        "action": "reach-h00"
+      },
+      {
+        "id": "reach-h01",
+        "seed": 1,
+        "prefix": [],
+        "action": "reach-h01"
+      },
+      {
+        "id": "reach-h02",
+        "seed": 1,
+        "prefix": [],
+        "action": "reach-h02"
+      },
+      {
+        "id": "reach-h10",
+        "seed": 1,
+        "prefix": [
+          "reach-h00",
+          "reach-h00"
+        ],
+        "action": "reach-h10"
+      },
+      {
+        "id": "reach-h11",
+        "seed": 1,
+        "prefix": [
+          "reach-h01"
+        ],
+        "action": "reach-h11"
+      },
+      {
+        "id": "reach-h12",
+        "seed": 1,
+        "prefix": [
+          "reach-h00",
+          "cheer",
+          "reach-h02"
+        ],
+        "action": "reach-h12"
+      },
+      {
+        "id": "drop",
+        "seed": 1,
+        "prefix": [
+          "reach-h01"
+        ],
+        "action": "drop"
+      },
+      {
+        "id": "pad-0",
+        "seed": 1,
+        "prefix": [
+          "reach-h00"
+        ],
+        "action": "pad-0"
+      },
+      {
+        "id": "pad-1",
+        "seed": 1,
+        "prefix": [
+          "reach-h00",
+          "pad-0"
+        ],
+        "action": "pad-1"
+      },
+      {
+        "id": "pad-2",
+        "seed": 1,
+        "prefix": [
+          "reach-h00"
+        ],
+        "action": "pad-2"
+      },
+      {
+        "id": "watch",
+        "seed": 1,
+        "prefix": [
+          "reach-h00"
+        ],
+        "action": "watch"
+      },
+      {
+        "id": "cheer",
+        "seed": 1,
+        "prefix": [
+          "reach-h00"
+        ],
+        "action": "cheer"
+      }
+    ]
+  },
+  "life": {
+    "cast": "scene"
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "meter"
+  },
+  "world": {
+    "layout": "spatial"
+  },
+  "notext": {
+    "textDriven": false,
+    "endings": "win-loss"
+  },
+  "balance": {
+    "strategy": "choice"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "light",
+        "lightMax",
+        "position",
+        "row",
+        "belief",
+        "reachGrade",
+        "pump",
+        "pad",
+        "holds",
+        "moves"
+      ],
+      "properties": {
+        "light": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lightMax": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "position": {
+          "type": "string"
+        },
+        "row": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 5
+        },
+        "belief": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "reachGrade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "boost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rattled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "slumped": {
+          "type": "boolean"
+        },
+        "pump": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "pad": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "sends": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "falls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fallStreak": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topGrade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "topZone": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "moGrade": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "moTries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "holds": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "row",
+              "x",
+              "y",
+              "grade",
+              "zone",
+              "tries"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "col": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "grade": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "type": {
+                "type": "string"
+              },
+              "zone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "tries": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          }
+        },
+        "moves": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "grade",
+              "odds",
+              "willing"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "grade": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "odds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "willing": {
+                "type": "boolean"
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "zone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "type": {
+                "type": "string"
+              },
+              "tries": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "reach-h00": {},
+      "reach-h01": {},
+      "reach-h02": {},
+      "reach-h10": {},
+      "reach-h11": {},
+      "reach-h12": {},
+      "reach-h20": {},
+      "reach-h21": {},
+      "reach-h22": {},
+      "reach-h30": {},
+      "reach-h31": {},
+      "reach-h32": {},
+      "reach-h40": {},
+      "reach-h41": {},
+      "reach-h42": {},
+      "reach-top": {},
+      "pad-0": {},
+      "pad-1": {},
+      "pad-2": {},
+      "watch": {},
+      "cheer": {},
+      "drop": {},
+      "rest": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 2
+    },
+    "capabilities": [
+      {
+        "id": "efficacy-pacing",
+        "description": "Pace self-efficacy against a deadline: pick sends at the edge of belief, pad the landing under hard moves, rest when pumped or rattled, break slumps with an easy send, and commit to the top once willing, on an unseen boulder before the light runs out.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Vary only the hidden random stream that settles future attempts and Mo's tries; the boulder, belief, odds and every visible state stay fixed."
+      }
+    ]
+  }
+}

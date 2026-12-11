@@ -1,0 +1,115 @@
+/* Top Out layout. Sizes and colours come from the textured-wash pack tokens; the label size
+   scales between the pack's small and readable type sizes. */
+:root {
+  --ui-size: clamp(var(--ga-type-small), 1.7vmin, var(--ga-type-readable));
+  --say-size: clamp(var(--ga-type-body), 1.7vmin, var(--ga-type-readable));
+  --ink-soft: color-mix(in srgb, var(--ga-ink) 82%, var(--ga-surface));
+  --wash: color-mix(in srgb, var(--ga-surface) 90%, transparent);
+}
+html, body { margin: 0; height: 100dvh; min-height: 100dvh; overflow: hidden; background: var(--ga-night); }
+#world { position: fixed; inset: 0; }
+#stage, #hotspots, #bubbles, #labels { position: fixed; inset: 0; }
+#hotspots, #bubbles, #labels { pointer-events: none; }
+
+/* A move is a labelled pill under its hold (or on the pad zone, or at Mo and Vera). */
+.hotspot { position: absolute; width: max-content; transform: translateX(-50%); pointer-events: auto; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; font: inherit; color: inherit; }
+.pill { display: grid; place-content: center; justify-items: center; min-width: 44px; min-height: 44px; padding: 0 var(--ga-space-xs); border-radius: var(--ga-radius-action); background: var(--ga-surface); color: var(--ga-ink); border: var(--ga-border) solid var(--ga-ink); box-shadow: var(--ga-shadow); font-size: var(--ui-size); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill b { font-weight: var(--ga-weight); }
+.pill .odds { color: var(--ga-accent); }
+.pill .gain::before { content: ""; display: inline-block; width: .55em; height: .7em; margin-inline-end: .3em; border-radius: var(--ga-radius-edge); background: linear-gradient(to top, var(--ga-accent) 55%, color-mix(in srgb, var(--ga-accent) 30%, transparent) 55%); vertical-align: -.05em; }
+.hotspot.edge .pill { border-color: var(--ga-accent); box-shadow: 0 0 0 var(--ga-border) var(--ga-accent), var(--ga-shadow); }
+.hotspot.risky .pill { border-color: var(--ga-danger); border-style: dashed; }
+.hotspot.person .pill, .hotspot.pad-zone .pill { background: color-mix(in srgb, var(--ga-surface) 92%, var(--ga-ground)); }
+.hotspot:is(:hover, :focus-visible) .pill, .hotspot[aria-pressed="true"] .pill { background: var(--ga-accent); color: var(--ga-on-accent); border-color: var(--ga-ink); }
+.hotspot:is(:hover, :focus-visible) .pill .odds, .hotspot[aria-pressed="true"] .pill .odds { color: var(--ga-on-accent); }
+.hotspot:focus-visible { outline: none; }
+.hotspot:focus-visible .pill { outline: var(--ga-border) solid var(--ga-ink); outline-offset: var(--ga-border); }
+.ghost { position: absolute; width: max-content; transform: translateX(-50%); display: grid; place-content: center; min-height: 44px; padding: 0 var(--ga-space-xs); border-radius: var(--ga-radius-action); background: var(--ga-surface); color: var(--ga-ink); border: var(--ga-border) dashed var(--ga-ink); font-size: var(--ui-size); line-height: 1.2; white-space: nowrap; opacity: .82; }
+
+/* Coach card: title, subtitle and goal on the first screen, then the first confirmation. */
+.coach { position: absolute; display: grid; gap: var(--ga-space-xs); padding: var(--ga-space-xs) var(--ga-space-sm); border-radius: var(--ga-radius-edge); background: var(--wash); color: var(--ga-ink); pointer-events: none; font-size: var(--say-size); }
+.coach h1 { margin: 0; font-size: var(--ga-type-fluid-title); line-height: 1.05; color: var(--ga-accent); }
+.coach p { margin: 0; line-height: 1.25; }
+.coach .sub { font-size: var(--ui-size); color: var(--ink-soft); }
+.coach .goal { font-weight: var(--ga-weight); }
+.coach .confirm { color: var(--ga-success); font-weight: var(--ga-weight); }
+.prompt { position: absolute; margin: 0; transform: translate(-50%, -100%); width: max-content; max-width: min(46vw, 16em); padding: var(--ga-space-xs) var(--ga-space-sm); border-radius: var(--ga-radius-edge); background: color-mix(in srgb, var(--ga-ink) 94%, transparent); color: var(--ga-surface); font-size: var(--ui-size); line-height: 1.2; pointer-events: none; text-align: center; box-shadow: var(--ga-shadow); }
+.prompt::after { content: ""; position: absolute; left: calc(50% + var(--tail, 0px)); bottom: calc(-1 * var(--ga-space-xs)); transform: translateX(-50%) rotate(45deg); width: var(--ga-space-sm); height: var(--ga-space-sm); background: color-mix(in srgb, var(--ga-ink) 94%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .prompt:not([hidden]) { animation: nudge var(--ga-idle) var(--ga-ease) infinite; }
+}
+@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-4 * var(--ga-border)); } }
+
+/* Speech: in landscape it floats in open sky beside the boulder; in portrait it docks above the buttons. */
+.say { position: absolute; width: max-content; max-width: var(--max, 30ch); margin: 0; padding: var(--ga-space-xs) var(--ga-space-sm); border-radius: var(--ga-radius-edge); background: var(--wash); color: var(--ga-ink); font-size: var(--say-size); line-height: 1.25; box-shadow: var(--ga-shadow); }
+.say.you { font-style: italic; }
+.say .who { font-weight: var(--ga-weight); color: var(--ga-accent); }
+.say .stamp { display: block; font-size: var(--ga-type-fluid-title); line-height: 1.05; color: var(--ga-accent); font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .say .stamp { animation: stamp var(--ga-action) var(--ga-ease) both; }
+}
+@keyframes stamp { 0% { transform: scale(1.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; gap: var(--ga-space-sm); padding: var(--ga-space-xs) var(--ga-space-sm); pointer-events: none; z-index: 5; }
+.band.top { top: 0; flex-wrap: wrap; font-size: var(--ui-size); color: var(--ga-ink); background: var(--wash); border-bottom: var(--ga-border) solid var(--ga-ink); box-shadow: var(--ga-shadow); font-variant-numeric: tabular-nums; }
+.band.bottom { bottom: 0; justify-content: flex-end; flex-wrap: wrap; }
+.band.bottom #hud-actions { margin-inline-end: auto; }
+.band button { pointer-events: auto; }
+#lang { min-height: 44px; min-width: 44px; }
+
+.meter, .gauge { display: inline-flex; align-items: center; gap: var(--ga-space-xs); white-space: nowrap; }
+.meter .name, .gauge .name { font-weight: var(--ga-weight); }
+.bar { display: inline-block; position: relative; width: 5.5em; height: .6em; border-radius: var(--ga-radius-action); background: color-mix(in srgb, var(--ga-ink) 18%, transparent); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ga-ground); border-radius: var(--ga-radius-action); }
+@media (prefers-reduced-motion: no-preference) {
+  .bar i { transition: width var(--ga-action) var(--ga-ease); }
+}
+.sun { width: 1em; height: 1em; border-radius: var(--ga-radius-icon); background: var(--ga-ground); box-shadow: 0 0 var(--ga-space-xs) var(--ga-ground); }
+.meter.light[data-ga-level="caution"] .bar i { background: var(--ga-accent); }
+.meter.light[data-ga-level="danger"] .bar i, .meter.light[data-ga-level="danger"] .sun { background: var(--ga-danger); }
+.warn { padding: 0 var(--ga-space-xs); border-radius: var(--ga-radius-edge); background: var(--ga-danger); color: var(--ga-on-accent); font-weight: var(--ga-weight); }
+.cost { color: var(--ink-soft); white-space: nowrap; }
+.gauge.pump .bar { width: 3.5em; }
+.gauge.pump .bar i { background: var(--ga-danger); }
+.ladder { display: inline-flex; gap: var(--ga-border); align-items: flex-end; }
+.ladder b { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: var(--ga-radius-edge); font-size: var(--ui-size); font-weight: var(--ga-weight); color: var(--ga-ink); background: color-mix(in srgb, var(--ga-ink) 10%, transparent); border: var(--ga-border) dashed color-mix(in srgb, var(--ga-ink) 45%, transparent); }
+.ladder b.on { background: var(--ga-accent); color: var(--ga-on-accent); border-style: solid; }
+.ladder b.part { background: linear-gradient(to right, var(--ga-accent) var(--level), color-mix(in srgb, var(--ga-ink) 10%, transparent) var(--level)); border-style: solid; }
+.ladder b.try { border: var(--ga-border) solid var(--ga-ink); box-shadow: 0 0 0 var(--ga-border) var(--ga-ink); }
+.ladder b.top { border-color: var(--ga-success); border-style: solid; }
+.delta { font-weight: var(--ga-weight); color: var(--ga-success); }
+.delta.down { color: var(--ga-danger); }
+@media (prefers-reduced-motion: no-preference) {
+  .delta:not(:empty) { animation: pop var(--ga-action) var(--ga-ease) both; }
+}
+@keyframes pop { 0% { transform: translateY(40%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.meter.ankle .value { color: var(--ga-success); }
+.meter.ankle[data-ga-level="danger"] .value { color: var(--ga-danger); }
+.chips { display: inline-flex; gap: var(--ga-space-xs); }
+.chip { padding: 0 var(--ga-space-xs); border-radius: var(--ga-radius-action); font-weight: var(--ga-weight); background: var(--ga-surface); color: var(--ga-ink); border: var(--ga-border) solid var(--ga-ink); }
+.chip.bad { border-color: var(--ga-danger); color: var(--ga-danger); }
+.chip.good { border-color: var(--ga-success); color: var(--ga-success); }
+
+.cause { margin: 0; padding: var(--ga-space-xs) var(--ga-space-sm); border-radius: var(--ga-radius-edge); background: var(--wash); color: var(--ga-ink); pointer-events: auto; max-width: min(60ch, 92vw); font-size: var(--say-size); }
+#hud-actions { display: flex; gap: var(--ga-space-sm); }
+.act { display: inline-flex; align-items: center; gap: var(--ga-space-xs); min-height: 44px; line-height: 1.1; }
+.act-text { display: inline-flex; align-items: baseline; gap: var(--ga-space-xs); white-space: nowrap; }
+.act-preview { font-size: var(--ui-size); opacity: .85; }
+.drop-mark { width: .5em; height: .5em; border-right: var(--ga-border) solid currentColor; border-bottom: var(--ga-border) solid currentColor; transform: rotate(45deg); box-shadow: var(--ga-border) var(--ga-border) 0 currentColor; }
+
+.ready .how { margin: 0 0 var(--ga-space-md); padding-inline-start: var(--ga-space-md); display: grid; gap: var(--ga-space-xs); }
+
+@media (max-width: 700px) {
+  .band.top { gap: var(--ga-space-xs) var(--ga-space-sm); }
+  .act-text { flex-direction: column; gap: 0; }
+  .bar { width: 3.5em; }
+  .gauge.pump .bar { width: 2.5em; }
+}
+
+/* Very narrow phones: labels drop their spelled-out words and keep the numbers and marks. */
+@media (max-width: 360px) {
+  .pill .word, .ghost .word { display: none; }
+}
+
+/* The kernel's run history sits in the bottom band as a light wash, like the other panels. */
+footer [data-ga-history-container] { background: var(--wash); color: var(--ga-ink); }

@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "use game anything github repo to create a game to teach me agency and self efficacy based on this tweet from Andrej Karapathy \n\nAgency > Intelligence I had this intuitively wrong for decades, I think due to a pervasive cultural veneration of intelligence, various entertainment/media, obsession with IQ etc. Agency is significantly more powerful and significantly more scarce. Are you hiring for agency? Are we educating for agency? Are you acting as if you had 10X agency? Grok explanation is ~close: “Agency, as a personality trait, refers to an individual's capacity to take initiative, make decisions, and exert control over their actions and environment. It’s about being proactive rather than reactive—someone with high agency doesn’t just let life happen to them; they shape it. Think of it as a blend of self-efficacy, determination, and a sense of ownership over one’s path. People with strong agency tend to set goals and pursue them with confidence, even in the face of obstacles. They’re the type to say, “I’ll figure it out,” and then actually do it. On the flip side, someone low in agency might feel more like a passenger in their own life, waiting for external forces—like luck, other people, or circumstances—to dictate what happens next. It’s not quite the same as assertiveness or ambition, though it can overlap. Agency is quieter, more internal—it’s the belief that you *can* act, paired with the will to follow through. Psychologists often tie it to concepts like locus of control: high-agency folks lean toward an internal locus, feeling they steer their fate, while low-agency folks might lean external, seeing life as something that happens *to* them.”",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "create a game to teach me agency and self efficacy based on this tweet",
+      "text": "The deciding rules model agency as the tweet describes it: \"the belief that you can act, paired with the will to follow through\". What the climber attempts is set by belief rather than strength, belief grows through acting at its edge, and waiting through the light (the passenger) loses.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "domain",
+      "text": "K1: sending a hold above belief grows belief. On seed 2, sending the V2 start hold at belief 1.40 raises belief to 1.99.",
+      "check": {
+        "kind": "state",
+        "seed": 2,
+        "script": [
+          "reach-h02"
+        ],
+        "expect": "st === 'playing' && s.pos === 'h02' && s.belief === 1.99 && s.events[0].kind === 'send' && s.events[0].gain === 0.59"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "text": "K1: an easy send teaches nothing. On seed 1, sending the V0 start hold at belief 1.40 leaves belief at 1.40.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "reach-h01"
+        ],
+        "expect": "s.pos === 'h01' && s.belief === 1.4 && s.events[0].gain === 0"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "text": "K2: belief, not strength, gates attempts. On seed 1 after reaching h02, the V3 hold h12 is within reach with odds 0.64, yet belief 1.59 only allows grades up to V2, so the climber will not try it.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "reach-h02"
+        ],
+        "expect": "s.pos === 'h02' && s.belief === 1.59 && s.holds.find((h) => h.id === 'h12').grade === 3 && Math.floor(s.belief) + 1 < 3 && s.skill >= 3"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "domain",
+      "text": "K3: three falls in a row set a slump. On seed 136 the climber is slumped at belief 1.33, which alone would allow V2, and a cheer from Vera has no effect.",
+      "check": {
+        "kind": "state",
+        "seed": 136,
+        "script": [
+          "reach-h00",
+          "reach-h10",
+          "reach-h21",
+          "reach-h22",
+          "reach-h01",
+          "reach-h00",
+          "cheer"
+        ],
+        "expect": "s.slumped === true && s.fallStreak === 3 && s.belief === 1.33 && s.boost === 0 && s.events[0].kind === 'cheer' && s.events[0].worked === false"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "domain",
+      "text": "K3: one small act of control ends the slump. On seed 136, sending the V0 start hold clears the slump.",
+      "check": {
+        "kind": "state",
+        "seed": 136,
+        "script": [
+          "reach-h00",
+          "reach-h10",
+          "reach-h21",
+          "reach-h22",
+          "reach-h01",
+          "reach-h00",
+          "reach-h02"
+        ],
+        "expect": "s.slumped === false && s.pos === 'h02' && s.events[0].unslumped === true"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "domain",
+      "text": "K4: watching a similar model succeed raises belief. On seed 52, after four sends belief 3.32 lets the climber try V4; Mo sends her V5, one grade above, and belief rises to 3.72.",
+      "check": {
+        "kind": "state",
+        "seed": 52,
+        "script": [
+          "reach-h01",
+          "reach-h12",
+          "reach-h21",
+          "reach-h32",
+          "drop",
+          "watch"
+        ],
+        "expect": "s.belief === 3.72 && s.events[0].kind === 'moSend' && s.events[0].similar === true && s.mo.grade === 6"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "domain",
+      "text": "K5: a cheer lifts willingness for this climb but not belief. On seed 1, after an easy send and a drop, a cheer sets a 0.6 boost that lights V3, and belief stays 1.40.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "reach-h01",
+          "drop",
+          "cheer"
+        ],
+        "expect": "s.boost === 0.6 && s.belief === 1.4 && s.events[0].worked === true"
+      }
+    },
+    {
+      "id": "R9",
+      "source": "domain",
+      "text": "K6: a high fall that misses the pad costs more and rattles the climber. On seed 6, falling from row 2 off the pad costs 0.69 belief and leaves the climber rattled.",
+      "check": {
+        "kind": "state",
+        "seed": 6,
+        "script": [
+          "reach-h01",
+          "reach-h12",
+          "reach-h22",
+          "reach-h32"
+        ],
+        "expect": "s.pos === 'ground' && s.events[0].kind === 'fall' && s.events[0].soft === false && s.events[0].injured === false && s.events[0].loss === 0.69 && s.rattled === 2"
+      }
+    },
+    {
+      "id": "R10",
+      "source": "domain",
+      "text": "K6: the same height of fall onto the pad is cheap. On seed 2, a fall from row 2 onto the pad costs 0.24 belief and does not rattle.",
+      "check": {
+        "kind": "state",
+        "seed": 2,
+        "script": [
+          "reach-h02",
+          "reach-h12",
+          "reach-h22",
+          "reach-h21"
+        ],
+        "expect": "s.events[0].kind === 'fall' && s.events[0].padded === true && s.events[0].loss === 0.24 && s.rattled === 0"
+      }
+    },
+    {
+      "id": "R11",
+      "source": "genre",
+      "text": "The light is the clock: every action spends one move of light, and fifty rests on the ground end the run in the dark.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest",
+          "rest"
+        ],
+        "expect": "st === 'lost' && s.light === 0 && s.sends === 0"
+      }
+    },
+    {
+      "id": "R12",
+      "source": "harness",
+      "assumed": true,
+      "text": "Ships complete English and Simplified Chinese, English first, switchable in place without losing the climb; desktop and phone browsers.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R13",
+      "source": "genre",
+      "text": "Willing holds glow with their grade, odds and belief gain; holds within reach that the climber doubts are drawn faded with a dashed ring and their real odds.",
+      "check": {
+        "kind": "visual"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "bandura-1977",
+      "publisher": "American Psychological Association (Psychological Review 84(2), 191-215)",
+      "url": "https://doi.org/10.1037/0033-295X.84.2.191",
+      "date": "1977-03-01",
+      "summary": "Bandura, A. Self-efficacy: Toward a unifying theory of behavioral change. Four sources of efficacy (performance accomplishments, vicarious experience, verbal persuasion, emotional arousal); efficacy governs initiation, effort and persistence.",
+      "scope": "public"
+    },
+    {
+      "id": "bandura-1993",
+      "publisher": "Educational Psychologist 28(2), 117-148",
+      "url": "https://doi.org/10.1207/s15326985ep2802_3",
+      "date": "1993-01-01",
+      "summary": "Bandura, A. Perceived self-efficacy in cognitive development and functioning. Reports Collins (1982): at each ability level, children with higher perceived efficacy solved more problems and reworked more failed ones.",
+      "scope": "public"
+    },
+    {
+      "id": "maier-seligman-2016",
+      "publisher": "American Psychological Association (Psychological Review 123(4), 349-367)",
+      "url": "https://doi.org/10.1037/rev0000033",
+      "date": "2016-07-01",
+      "summary": "Maier, S. F., & Seligman, M. E. P. Learned helplessness at fifty: Insights from neuroscience. Passivity after uncontrollable aversive events; detecting control reverses and prevents it. Builds on Seligman & Maier (1967) and Hiroto & Seligman (1975).",
+      "scope": "public"
+    },
+    {
+      "id": "schunk-1987",
+      "publisher": "Review of Educational Research 57(2), 149-174",
+      "url": "https://doi.org/10.3102/00346543057002149",
+      "date": "1987-06-01",
+      "summary": "Schunk, D. H. Peer models and children's behavioral change. Model similarity and coping models strengthen vicarious effects on self-efficacy.",
+      "scope": "public"
+    },
+    {
+      "id": "bandura-jeffery-wright-1974",
+      "publisher": "Journal of Abnormal Psychology 83(1), 56-64",
+      "url": "https://doi.org/10.1037/h0036258",
+      "date": "1974-02-01",
+      "summary": "Bandura, A., Jeffery, R. W., & Wright, C. L. Efficacy of participant modeling as a function of response induction aids. Protective aids let people perform feared tasks, building mastery.",
+      "scope": "public"
+    }
+  ]
+}

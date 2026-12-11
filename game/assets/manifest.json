@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "style-textured-wash/display.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/fraunces/about",
+        "author": "Fraunces Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.3.0/files/fraunces-latin-600-normal.woff2",
+        "sha256": "3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82",
+        "at": "2026-12-10T14:44:29.611Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/OFL.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/fraunces/about",
+        "author": "Fraunces Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.3.0/LICENSE",
+        "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e",
+        "at": "2026-12-10T14:44:29.612Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/contact.ogg",
+      "kind": "audio",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/OmniTender-Systems/game-audio-assets/378269191f4219775f113d52dcf7ce7d5c810b5f/vendor/kenney/impact-sounds/Audio/footstep_grass_001.ogg",
+        "sha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04",
+        "at": "2026-12-10T14:44:29.613Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/CC0.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/OmniTender-Systems/game-audio-assets/378269191f4219775f113d52dcf7ce7d5c810b5f/vendor/kenney/impact-sounds/License.txt",
+        "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+        "at": "2026-12-10T14:44:29.614Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/tree.png",
+      "kind": "sprite",
+      "size": {
+        "w": 256,
+        "h": 352
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/sketch-town",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Sketch%20Town/Tiles/tree_single_S.png",
+        "sha256": "b832aa6e8093ed144a86e1131346244e9f7d4399f40d29bc05b61b5e7c4788ca",
+        "at": "2026-12-10T14:44:29.615Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/grove.png",
+      "kind": "sprite",
+      "size": {
+        "w": 256,
+        "h": 352
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/sketch-town",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Sketch%20Town/Tiles/tree_multiple_S.png",
+        "sha256": "ae206830ad6c07d3263620cb3a2d3b2e75678661a1d48fc419fe2365b8b16936",
+        "at": "2026-12-10T14:44:29.616Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/house.png",
+      "kind": "sprite",
+      "size": {
+        "w": 256,
+        "h": 352
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/sketch-town",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Sketch%20Town/Tiles/building_doorWindowsBeige_S.png",
+        "sha256": "4401f1faab55a715e6015be48f88e80e22e202092c97af0a15e8bd465309eefa",
+        "at": "2026-12-10T14:44:29.616Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/art-cc0.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/sketch-town",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/CC0-1.0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "at": "2026-12-10T14:44:29.617Z"
+      }
+    }
+  ]
+}

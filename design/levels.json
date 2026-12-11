@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sessionMinutes": 8,
+  "beats": [
+    {
+      "id": "warm-up",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "minutes": 1,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "Bright holds are the moves you will try",
+        "A send at the edge grows belief"
+      ],
+      "goal": "In the first five moves, send a start hold and watch belief climb."
+    },
+    {
+      "id": "project",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "minutes": 5,
+      "rules": [
+        "K1",
+        "K2",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "newConcepts": [
+        "The crash pad makes a fall cheap",
+        "Shake out on jugs when pumped"
+      ],
+      "goal": "Grow belief until the top hold lights up."
+    },
+    {
+      "id": "slump",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "minutes": 1,
+      "rules": [
+        "K3",
+        "K5"
+      ],
+      "newConcepts": [
+        "A slump breaks with one small send"
+      ],
+      "goal": "Break the slump with one move you can make."
+    },
+    {
+      "id": "last-light",
+      "kind": "climax",
+      "intendedDifficulty": 5,
+      "minutes": 1,
+      "rules": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "newConcepts": [],
+      "goal": "Top out before the sun is gone."
+    }
+  ]
+}

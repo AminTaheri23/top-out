@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "player": "An adult who wants to understand and practise agency and self-efficacy; no climbing experience needed. Plays solo on desktop or phone.",
+  "goal": "Over repeated runs, choose actions the way self-efficacy actually grows: seek sends at the edge of belief instead of easy wins, lower the cost of failure, settle arousal before hard moves, use models and encouragement for what they are worth, and answer a slump with a small act of control instead of waiting.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Mastery experiences are the strongest source of self-efficacy. Succeeding at a task one doubted raises efficacy most; easy successes add little and leave efficacy fragile; repeated failures lower it, especially early, before efficacy is established.",
+      "sourceId": "bandura-1977",
+      "section": "Sources of efficacy expectations: performance accomplishments (pp. 195-196)",
+      "boundary": "simplified",
+      "boundaryNote": "Belief gain on a send is 0.35 + 0.40 x (grade - belief), clamped to [0, 1.1]; fall loss is divided by (1 + 0.08 x sends so far). The linear form and the constants are game tuning; the direction and ordering (edge > easy, early failure hurts more) follow the source and Bandura (1994).",
+      "misconception": "Stacking easy wins builds confidence; the safe move is always the smart move.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [],
+      "mechanic": "Each lit hold shows its odds and what a send or a fall would do to belief. Sending a hold at or above belief grows the belief ladder and lights new holds; sending a hold about a grade below belief gives +0 and Vera says it taught nothing.",
+      "verification": "requirements R2 (seed 2, reach-h02 V2 send: belief 1.40 -> 1.99) and R3 (seed 1, reach-h01 V0 send: belief stays 1.40)."
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "Efficacy beliefs, not ability alone, decide what people attempt and how long they persist: people avoid tasks they judge beyond their capability. At equal ability, people with higher efficacy attempt and solve more and rework more of the problems they failed.",
+      "sourceId": "bandura-1993",
+      "section": "Perceived self-efficacy and cognitive functioning; Collins (1982) as reported there",
+      "boundary": "simplified",
+      "boundaryNote": "The climber attempts grades up to floor(belief) + 1 and never above (avoidance). Strength (skill) is separate and grows by 0.20 per send and 0.15 per fall on moves within 0.6 grades of it (practice); each failed try on a hold adds 0.10 to its odds, up to three (learning the beta). Constants are game tuning.",
+      "misconception": "Talent decides what you can do; if you failed a move once, you can't do it.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "Reachable holds above the belief gate are drawn faded with a dashed ring and their real odds: the climber could stick them but will not try. Retrying a hold you fell on shows chalk ticks and better odds.",
+      "verification": "requirement R4 (seed 1, after reach-h02: h12 V3 is reachable with odds 0.64 but not a legal action at belief 1.59)."
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "Learned helplessness: after repeated failure that feels uncontrollable, passivity generalises to tasks that are in fact controllable; experiencing control is what reverses it, and persuasion alone does not.",
+      "sourceId": "maier-seligman-2016",
+      "section": "Abstract and 'Learned helplessness at fifty' summary; original findings in Seligman & Maier (1967), Hiroto & Seligman (1975)",
+      "boundary": "simplified",
+      "boundaryNote": "Three falls in a row set a slump: only V0-V1 moves stay willing whatever the belief, Vera's cheer has no effect and watching Mo cannot lift belief. Any send ends the slump. The three-fall threshold is game tuning.",
+      "misconception": "Wait until you feel motivated again; rest or a pep talk will fix it.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "The climber sits under a rain cloud. Every hold above V1 fades even though the belief ladder still shows more. Breathing, watching or asking for a cheer passes daylight and changes nothing; one easy send clears the cloud.",
+      "verification": "requirement R5 (seed 136 slump script: slumped with belief 1.33 and gate 1; cheer leaves boost 0) and R6 (one V0 send clears it)."
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "statement": "Vicarious experience: seeing similar others succeed by sustained effort raises observers' efficacy and seeing them fail lowers it; the greater the assumed similarity, the stronger the effect, and dissimilar models matter little.",
+      "sourceId": "schunk-1987",
+      "section": "Model similarity and peer models; Bandura (1994), Vicarious experiences",
+      "boundary": "simplified",
+      "boundaryNote": "Watching Mo: if her grade is within one of the hardest grade you will try, her send gives +0.40 and her fall -0.15; otherwise a send gives +0.10 and a fall nothing. Mo starts on V5, the top's grade, and succeeds with odds 0.35 + 0.20 per failed try (a coping model); after a send she moves up a grade. Constants are game tuning.",
+      "misconception": "Watching anyone succeed is inspiring; the best climber is the best model.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "Mo projects V5 on the small rock. Watching her costs a move of light and settles pump and nerves; once your own reach is within a grade of hers, her send lifts your ladder and her fall dents it. Watching her early, when she is far above you, does little.",
+      "verification": "requirement R7 (seed 52: after four sends belief 3.32 lets you try V4; Mo sends V5 and belief rises to 3.72)."
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "statement": "Verbal persuasion is a weaker source of efficacy than mastery: it can get people to try, but unrealistic boosts are quickly undone by failure.",
+      "sourceId": "bandura-1977",
+      "section": "Sources of efficacy expectations: verbal persuasion (pp. 197-198)",
+      "boundary": "simplified",
+      "boundaryNote": "Vera's cheer adds 0.6 to willingness (the gate), not to belief, and vanishes at the next fall. A second cheer adds nothing, and in a slump a cheer does nothing. Constants are game tuning.",
+      "misconception": "Hype is enough; tell yourself you can and you can.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "Asking Vera for a cheer can light one more grade for this climb; the button says whether it will. A fall wipes it; a send at the newly lit grade turns it into real belief.",
+      "verification": "requirement R8 (seed 1, after an easy send and a drop: the cheer sets a 0.6 boost that lights V3; belief stays 1.40)."
+    },
+    {
+      "id": "K6",
+      "kind": "skill",
+      "statement": "People read physiological arousal (tension, a pounding heart, fatigue) as a sign of incapacity; lowering threat and arousal raises efficacy, and protective aids let people perform feared tasks that then build mastery.",
+      "sourceId": "bandura-jeffery-wright-1974",
+      "section": "Response induction aids; Bandura (1977), Emotional arousal (pp. 198-199)",
+      "boundary": "simplified",
+      "boundaryNote": "A fall from row 2 or higher that lands off the pad costs 0.85 belief before experience (soft or padded: 0.30) and leaves the climber rattled (-1 belief for two moves) until they breathe on the ground or watch Mo. A hard fall from row 3 or higher with no pad below rolls an ankle and ends the session. Pump above 4 costs 0.07 odds per point; a jug shakes out 3 pump; hanging on a small hold adds 1. Constants are game tuning.",
+      "misconception": "Push through when shaking; padding the landing or resting is for the timid.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "The crash pad slides under one of three zones. Unpadded high falls shake the screen and leave the climber rattled; forearms redden and tremble with pump until shaken out on a jug. High on the wall with no pad below, the Ankle meter warns that a fall there ends the day.",
+      "verification": "requirement R9 (seed 6, unpadded fall from row 2: loss 0.69, rattled) and R10 (seed 2, padded fall from row 2: loss 0.24, not rattled)."
+    }
+  ]
+}

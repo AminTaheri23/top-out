@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title">Top Out</title>
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- The boulder fills the screen. Moves are labelled buttons under the holds, on the pad zones and at Mo and Vera. -->
+<div id="world" data-ga-art-stage data-ga-world>
+  <canvas id="stage"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="hotspots"></div>
+  <div id="bubbles" data-ga-feedback></div>
+  <section id="coach" class="coach">
+    <h1 data-ga-copy="title" data-i18n="title"></h1>
+    <p class="sub" data-ga-copy="subtitle" data-i18n="subtitle"></p>
+    <p class="goal" data-ga-goal id="goal" data-i18n="goal"></p>
+    <p class="confirm" id="confirm" hidden></p>
+  </section>
+  <p id="prompt" class="prompt" hidden></p>
+</div>
+<header id="hud" class="band top" data-ga-hud>
+  <div class="meter light" id="light-meter" data-ga-meter="light" data-ga-min="0" data-ga-threshold="0" data-ga-fail="below" role="meter" aria-labelledby="light-name">
+    <span class="sun" aria-hidden="true"></span>
+    <span class="name" id="light-name" data-ga-meter-label data-i18n="hud.light"></span>
+    <span class="bar" aria-hidden="true"><i id="light-fill"></i></span>
+    <span class="value" id="light-value"></span>
+    <span class="warn" id="light-warn" data-ga-warning hidden></span>
+  </div>
+  <span class="cost" id="light-cost" data-ga-preview><span id="light-cost-text" data-ga-delta="light" data-ga-value="-1"></span></span>
+  <div class="meter belief" id="belief-meter" data-ga-meter="belief" data-ga-min="0" data-ga-max="7" role="meter" aria-labelledby="belief-name">
+    <span class="name" id="belief-name" data-ga-meter-label data-i18n="hud.belief"></span>
+    <span class="ladder" id="belief-ladder" aria-hidden="true"></span>
+    <span class="value" id="belief-value"></span>
+    <span class="delta" id="belief-delta" aria-hidden="true"></span>
+  </div>
+  <div class="meter ankle" id="ankle-meter" data-ga-meter="ankle" data-ga-min="0" data-ga-max="1" data-ga-threshold="0" data-ga-fail="below" role="meter" aria-labelledby="ankle-name">
+    <span class="name" id="ankle-name" data-ga-meter-label data-i18n="hud.ankle"></span>
+    <span class="value" id="ankle-value"></span>
+    <span class="warn" id="ankle-warn" data-ga-warning data-ga-preview hidden><span id="ankle-risk" data-ga-delta="ankle" data-ga-value="-1..0"></span></span>
+  </div>
+  <div class="gauge pump" id="pump-gauge">
+    <span class="name" data-i18n="hud.pump"></span>
+    <span class="bar" aria-hidden="true"><i id="pump-fill"></i></span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<footer class="band bottom" id="dock">
+  <section data-ga-history-container hidden></section>
+  <div id="hud-actions"></div>
+  <p class="cause" id="cause" data-ga-cause hidden></p>
+  <button class="ga-button" id="next-boulder" type="button" hidden></button>
+  <button class="ga-button" id="end-reset" type="button" hidden></button>
+  <button class="ga-button lang" type="button" id="lang" data-ga-locale-switch></button>
+  <button class="ga-button" id="pause" type="button"></button>
+</footer>
+<dialog class="ga-panel ready" data-ga-run-ready open>
+  <h2 data-i18n="title"></h2>
+  <p data-ga-goal data-i18n="goal"></p>
+  <ul class="how">
+    <li data-i18n="ready.lit"></li>
+    <li data-i18n="ready.belief"></li>
+    <li data-i18n="ready.fall"></li>
+  </ul>
+  <p id="rules"></p>
+  <button class="ga-button" type="button" data-ga-ui="start"></button>
+</dialog>
+<dialog class="ga-panel" id="menu" hidden>
+  <h2></h2>
+  <button class="ga-button" type="button" data-ga-ui="resume"></button>
+  <button class="ga-button" type="button" data-ga-ui="reset"></button>
+</dialog>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
